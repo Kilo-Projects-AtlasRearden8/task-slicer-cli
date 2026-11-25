@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "task-slicer"
+version = "0.1.0"
+description = "ADHD-friendly CLI that breaks big tasks into tiny steps using a local OpenAI-compatible endpoint (default Ollama)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+keywords = ["adhd", "productivity", "cli", "ollama", "local-ai", "task-slicing"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Topic :: Utilities",
+]
+
+[project.scripts]
+task-slicer = "task_slicer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["task_slicer*"]
