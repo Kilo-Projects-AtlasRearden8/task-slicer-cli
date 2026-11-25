@@ -62,7 +62,7 @@ def cmd_slice(args: argparse.Namespace, config: Config, store: Store) -> int:
         return 1
 
     print(f"Big task: {args.task}")
-    print("Tiny steps:")
+    print("Here are tiny steps you can start right now:")
     for idx, step in enumerate(steps, start=1):
         print(f"  {idx}. {step['title']}")
         if step.get("details"):

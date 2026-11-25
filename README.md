@@ -1,9 +1,7 @@
 # task-slicer
 
-Break big tasks into tiny, ADHD-friendly steps using a local, OpenAI-compatible
-LLM endpoint (default Ollama). Everything runs locally: your tasks and steps
-are tracked in a JSON file on your machine, and nothing is uploaded anywhere.
-No API key required.
+Break big tasks into tiny, ADHD-friendly steps — using a local AI you already
+have running (Ollama by default), with everything tracked on your own machine.
 
 Built by **Asdale Dynamics, LLC** — beginner-friendly AI education, practical
 local-first tools, and open-source apps for authors, small businesses, and
@@ -11,31 +9,35 @@ anyone who wants AI explained "like a friend would."
 
 ## Why this exists
 
-Big tasks feel overwhelming. `task-slicer` asks a local LLM to chop a big
-task into small, concrete, ordered steps you can actually start — each one
-designed to take under ten minutes. Progress is tracked locally, and you can
-export your list to Markdown, JSON, or CSV.
+Big tasks feel overwhelming. Staring at "Write a chapter" or "Plan my week"
+can freeze you before you start.
 
-## Requirements
+`task-slicer` asks your local LLM to chop a big task into small, concrete,
+ordered steps — each one small enough to start in under ten minutes. Your
+tasks and steps are saved to a plain JSON file on your computer. Nothing is
+uploaded, nothing is sold, and no API key is needed.
 
-- Python 3.9+
-- An OpenAI-compatible chat endpoint (Ollama runs by default on
-  `http://localhost:11434/v1`)
+## What it does
 
-No external Python packages are required — only the standard library.
+- **Slices** a big task into tiny, doable steps
+- **Tracks** your progress locally in `~/.task-slicer/tasks.json`
+- **Lets you** mark steps done as you go
+- **Exports** your list to Markdown, JSON, or CSV
 
 ## Install
 
+You need Python 3.9 or newer. No extra packages required — just the standard
+library.
+
 ```bash
-git clone <this-repo>
-cd task-slicer-cli
+# From this folder
 pip install -e .
 ```
 
-Or run directly:
+Or run without installing:
 
 ```bash
-python3 -m task_slicer.cli slice "Write a chapter"
+python3 -m task_slicer slice "Write a chapter"
 ```
 
 ## Usage
@@ -44,48 +46,50 @@ python3 -m task_slicer.cli slice "Write a chapter"
 # Slice a big task into tiny steps (saved locally)
 task-slicer slice "Write a book chapter"
 
-# List tracked tasks
+# See your tracked tasks
 task-slicer list
 
-# Show a task and its steps
+# View one task and its steps
 task-slicer show <task-id>
 
 # Mark step 1 of a task as done
 task-slicer done <task-id> 1
 
-# Export all tasks
-task-slicer export json tasks.json
+# Export your list
 task-slicer export md tasks.md
+task-slicer export json tasks.json
 task-slicer export csv tasks.csv
 
-# Show resolved configuration
+# See your resolved configuration
 task-slicer config
 ```
 
-## Configuration
+## Configure your endpoint
 
-Set environment variables to point the tool at your endpoint:
+`task-slicer` talks to any OpenAI-compatible chat endpoint. Ollama runs by
+default on `http://localhost:11434/v1`. Set environment variables to change
+anything:
 
 | Variable | Default | Meaning |
 |----------|---------|---------|
-| `TASK_SLICER_ENDPOINT` | `http://localhost:11434/v1` | OpenAI-compatible base URL |
-| `TASK_SLICER_MODEL` | `llama3.2` | Model to ask |
-| `TASK_SLICER_API_KEY` | _(none)_ | Bearer token, only if your endpoint requires one |
-| `TASK_SLICER_DATA_DIR` | `~/.task-slicer` | Where the local JSON store lives |
+| `TASK_SLICER_ENDPOINT` | `http://localhost:11434/v1` | Your OpenAI-compatible base URL |
+| `TASK_SLICER_MODEL` | `llama3.2` | The model to ask |
+| `TASK_SLICER_API_KEY` | _(none)_ | Bearer token, only if your endpoint needs one |
+| `TASK_SLICER_DATA_DIR` | `~/.task-slicer` | Where your local JSON store lives |
 | `TASK_SLICER_TIMEOUT` | `60` | Request timeout in seconds |
 
-Example with Ollama:
+Example:
 
 ```bash
 TASK_SLICER_MODEL=llama3.2 task-slicer slice "Plan my week"
 ```
 
-Data is stored in `<data-dir>/tasks.json` — a plain JSON file you own. Nothing
+Your data stays in `<data-dir>/tasks.json` — a plain JSON file you own. Nothing
 is sent anywhere except your configured LLM endpoint.
 
 ## Testing
 
-Tests use a mock endpoint — no network, no keys:
+Tests use a mock endpoint — no network, no API keys:
 
 ```bash
 python3 -m unittest discover -s tests
